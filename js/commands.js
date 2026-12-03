@@ -6,9 +6,9 @@
 'use strict';
 (() => {
 const R = J.registry, { ok, fail } = R, norm = J.norm;
-const APP_IDS = ['chat', 'notes', 'market', 'schedule', 'monitor', 'terminal', 'weather', 'calc', 'timer', 'settings', 'library', 'files'];
-const APP_NAMES = { chat: 'Czat', notes: 'Notatnik', market: 'Monitor rynku', schedule: 'Harmonogram', monitor: 'Monitor systemu', terminal: 'Terminal', weather: 'Pogoda', calc: 'Kalkulator', timer: 'Minutnik', settings: 'Ustawienia', library: 'Biblioteka aplikacji', files: 'Pliki' };
-[['chat', /\b(czat|chat|rozmow)/], ['notes', /\b(notatnik|notatk|notes)/], ['market', /\b(rynek|rynku|token|krypto|kurs|gield|market|monitor rynku)/],
+const APP_IDS = ['chat', 'notes', 'market', 'schedule', 'monitor', 'terminal', 'weather', 'calc', 'timer', 'settings', 'library', 'files', 'trading'];
+const APP_NAMES = { chat: 'Czat', notes: 'Notatnik', market: 'Monitor rynku', schedule: 'Harmonogram', monitor: 'Monitor systemu', terminal: 'Terminal', weather: 'Pogoda', calc: 'Kalkulator', timer: 'Minutnik', settings: 'Ustawienia', library: 'Biblioteka aplikacji', files: 'Pliki', trading: 'Trading AI' };
+[['trading', /\b(trading|tradingu|tradingow\w*|trejding|analiz\w* rynku ict|ict)\b/], ['chat', /\b(czat|chat|rozmow)/], ['notes', /\b(notatnik|notatk|notes)/], ['market', /\b(rynek|rynku|token|krypto|kurs|gield|market|monitor rynku)/],
   ['schedule', /\b(harmonogram|kalendarz|zadani|plan dnia|agend|przypomnien)/], ['monitor', /\b(monitor system|monitor|system|statystyk|wydajnos|telemetri)/],
   ['terminal', /\b(terminal|konsol|shell)/], ['weather', /\b(pogod)/], ['calc', /\b(kalkulator|liczydl)/], ['timer', /\b(minutnik|stoper|timer|odliczani)/],
   ['settings', /\b(ustawieni|opcje|konfiguracj|preferencj)/], ['library', /\b(bibliotek|aplikacj|menu|programy)/], ['files', /\b(eksplorator|menedzer plikow|przegladark\w* plikow|aplikacj\w* pliki|okno plikow)/]].forEach(([id, re]) => R.alias('app', id, re));
@@ -18,7 +18,7 @@ const TRUSTED = new Set(Object.values(SITES).map(u => new URL(u).hostname).conca
 [['aurora', /aurora|zorz/], ['void', /pust|czarn|void|ciemn/], ['photo', /miast|zdjec|photo|jezior|gor/]].forEach(([id, re]) => R.alias('wallpaper', id, re));
 const findApp = t => { const n = norm(t); for (const [id, re] of R.aliases.app) if (re.test(n)) return id; return null; };
 /* rodzaj gramatyczny nazw aplikacji (komunikaty: „Notatnik nie jest otwarty”, „Pogoda nie jest otwarta”, „Ustawienia nie są otwarte”) */
-const APP_GENDER = { chat: 'm', notes: 'm', market: 'm', schedule: 'm', monitor: 'm', terminal: 'm', weather: 'f', calc: 'm', timer: 'm', settings: 'pl', library: 'f', files: 'pl' };
+const APP_GENDER = { chat: 'm', notes: 'm', market: 'm', schedule: 'm', monitor: 'm', terminal: 'm', weather: 'f', calc: 'm', timer: 'm', settings: 'pl', library: 'f', files: 'pl', trading: 'm' };
 const winName = id => APP_NAMES[id] || J.apps[id]?.title || id;
 const notOpen = id => winName(id) + ({ f: ' nie jest otwarta', pl: ' nie są otwarte', n: ' nie jest otwarte' }[APP_GENDER[id]] || ' nie jest otwarty') + '.';
 /* okno po nazwie: id aplikacji, „current”/„to”, „w:<id>”, tytuł widgetu albo nazwa potoczna */

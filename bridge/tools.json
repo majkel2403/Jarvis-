@@ -1,7 +1,7 @@
 [
  {
   "name": "open_app",
-  "description": "Otwiera aplikację Jarvis OS: chat=Czat, notes=Notatnik, market=Monitor rynku, schedule=Harmonogram, monitor=Monitor systemu, terminal=Terminal, weather=Pogoda, calc=Kalkulator, timer=Minutnik, settings=Ustawienia, library=Biblioteka aplikacji, files=Pliki. Np.: „otworz app”.",
+  "description": "Otwiera aplikację Jarvis OS: chat=Czat, notes=Notatnik, market=Monitor rynku, schedule=Harmonogram, monitor=Monitor systemu, terminal=Terminal, weather=Pogoda, calc=Kalkulator, timer=Minutnik, settings=Ustawienia, library=Biblioteka aplikacji, files=Pliki, trading=Trading AI. Np.: „otworz app”.",
   "parameters": {
    "type": "object",
    "properties": {
@@ -19,7 +19,8 @@
       "timer",
       "settings",
       "library",
-      "files"
+      "files",
+      "trading"
      ]
     }
    },
@@ -49,6 +50,7 @@
       "settings",
       "library",
       "files",
+      "trading",
       "all",
       "current"
      ]
@@ -92,6 +94,7 @@
       "settings",
       "library",
       "files",
+      "trading",
       "next"
      ]
     }
@@ -122,6 +125,7 @@
       "settings",
       "library",
       "files",
+      "trading",
       "all",
       "current"
      ]
@@ -783,7 +787,8 @@
       "timer",
       "settings",
       "library",
-      "files"
+      "files",
+      "trading"
      ]
     },
     "url": {
@@ -1364,7 +1369,8 @@
       "timer",
       "settings",
       "library",
-      "files"
+      "files",
+      "trading"
      ]
     },
     "view": {
@@ -1426,7 +1432,8 @@
       "timer",
       "settings",
       "library",
-      "files"
+      "files",
+      "trading"
      ]
     }
    }
@@ -1525,7 +1532,8 @@
       "timer",
       "settings",
       "library",
-      "files"
+      "files",
+      "trading"
      ]
     },
     "icon": {
